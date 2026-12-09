@@ -1,0 +1,7 @@
+ec\udla\pruebas\transaction\TransactionRepositoryH2Test.class
+ec\udla\pruebas\commission\CommissionServiceTest.class
+ec\udla\pruebas\payment\PaymentPactConsumerTest.class
+ec\udla\pruebas\transaction\TransactionRepositoryPostgresTest.class
+ec\udla\pruebas\commission\CommissionServiceInicialTest.class
+ec\udla\pruebas\transaction\AbstractTransactionRepositoryTest.class
+ec\udla\pruebas\payment\PaymentClientWireMockTest.class

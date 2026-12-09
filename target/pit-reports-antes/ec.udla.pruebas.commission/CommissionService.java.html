@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>CommissionService.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package ec.udla.pruebas.commission;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.RoundingMode;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Calcula la comision de una venta segun tramos (tiers):</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;ul&#62;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;0.00 a 1000.00 &#8594; 1 %&#60;/li&#62;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;1000.01 a 5000.00 &#8594; 2 %&#60;/li&#62;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;mas de 5000.00 &#8594; 3 %&#60;/li&#62;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;/ul&#62;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * La tasa se aplica sobre el monto completo y el resultado se redondea a 2 decimales con HALF_UP.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class CommissionService {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    static final BigDecimal LIMITE_TRAMO_1 = new BigDecimal(&#34;1000.00&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    static final BigDecimal LIMITE_TRAMO_2 = new BigDecimal(&#34;5000.00&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    static final BigDecimal TASA_TRAMO_1 = new BigDecimal(&#34;0.01&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    static final BigDecimal TASA_TRAMO_2 = new BigDecimal(&#34;0.02&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    static final BigDecimal TASA_TRAMO_3 = new BigDecimal(&#34;0.03&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final CommissionAuditLog auditLog;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public CommissionService(CommissionAuditLog auditLog) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.auditLog = auditLog;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public BigDecimal calculate(String sellerId, BigDecimal amount) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_30'/>
+30
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_30'>2</a>
+<span>
+
+1. calculate : removed conditional - replaced equality check with false &rarr; SURVIVED<br/>
+
+2. calculate : removed conditional - replaced equality check with true &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (amount == null) {</span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;El monto es obligatorio&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_33'/>
+33
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_33'>3</a>
+<span>
+
+1. calculate : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. calculate : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+3. calculate : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (amount.signum() &#60; 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;El monto no puede ser negativo: &#34; + amount);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal rate = rateFor(amount);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal commission = amount.multiply(rate).setScale(2, RoundingMode.HALF_UP);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_38'/>
+38
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_38'>1</a>
+<span>
+
+1. calculate : removed call to ec/udla/pruebas/commission/CommissionAuditLog::record &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        auditLog.record(sellerId, amount, rate, commission);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_39'/>
+39
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_39'>1</a>
+<span>
+
+1. calculate : replaced return value with null for ec/udla/pruebas/commission/CommissionService::calculate &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return commission;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    BigDecimal rateFor(BigDecimal amount) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_43'/>
+43
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_43'>3</a>
+<span>
+
+1. rateFor : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. rateFor : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+
+3. rateFor : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (amount.compareTo(LIMITE_TRAMO_1) &#60;= 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_44'/>
+44
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_44'>1</a>
+<span>
+
+1. rateFor : replaced return value with null for ec/udla/pruebas/commission/CommissionService::rateFor &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return TASA_TRAMO_1;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_46'/>
+46
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_46'>3</a>
+<span>
+
+1. rateFor : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. rateFor : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+3. rateFor : removed conditional - replaced comparison check with true &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (amount.compareTo(LIMITE_TRAMO_2) &#60;= 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_47'/>
+47
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_47'>1</a>
+<span>
+
+1. rateFor : replaced return value with null for ec/udla/pruebas/commission/CommissionService::rateFor &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return TASA_TRAMO_2;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_49'/>
+49
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_49'>1</a>
+<span>
+
+1. rateFor : replaced return value with null for ec/udla/pruebas/commission/CommissionService::rateFor &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return TASA_TRAMO_3;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4a336377_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</span></span> removed conditional - replaced equality check with true &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>none</span></span> removed conditional - replaced equality check with false &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[4],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[4],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[4],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE]" style="display:none;">Covered by tests:
+<ul>
+<li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar1PorCientoEnTramoBajo()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaRechazarMontoNegativo()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_33'>33</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_33'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[17],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[17],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[17],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar1PorCientoEnTramoBajo()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaRechazarMontoNegativo()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaRechazarMontoNegativo()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_38'>38</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_38'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>none</span></span> removed call to ec/udla/pruebas/commission/CommissionAuditLog::record &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[51],-mutator=org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[51],-mutator=org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=calculate,-methodDesc=(Ljava/lang/String;Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[51],-mutator=org.pitest.mutationtest.engine.gregor.mutators.VoidMethodCallMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar1PorCientoEnTramoBajo()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_39'>39</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_39'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calculate<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</span></span> replaced return value with null for ec/udla/pruebas/commission/CommissionService::calculate &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_43'>43</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_43'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=rateFor,-methodDesc=(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[6],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=rateFor,-methodDesc=(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[6],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=rateFor,-methodDesc=(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[6],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar1PorCientoEnTramoBajo()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar1PorCientoEnTramoBajo()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_44'>44</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_44'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar1PorCientoEnTramoBajo()]</span></span> replaced return value with null for ec/udla/pruebas/commission/CommissionService::rateFor &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_46'>46</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_46'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</span></span> removed conditional - replaced comparison check with true &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=rateFor,-methodDesc=(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[17],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=rateFor,-methodDesc=(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[17],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=ec.udla.pruebas.commission.CommissionService,-method=rateFor,-methodDesc=(Ljava/math/BigDecimal;)Ljava/math/BigDecimal;],-indexes=[17],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</li> <li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_47'>47</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_47'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()]</span></span> replaced return value with null for ec/udla/pruebas/commission/CommissionService::rateFor &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4a336377_49'>49</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4a336377_49'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>rateFor<br/><b>Killed by : </b>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()]</span></span> replaced return value with null for ec/udla/pruebas/commission/CommissionService::rateFor &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>EXPERIMENTAL_SWITCH</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_IF</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_IF</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar3PorCientoEnTramoAlto()] (0 ms)</li><li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar1PorCientoEnTramoBajo()] (1 ms)</li><li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaAplicar2PorCientoEnTramoMedio()] (49 ms)</li><li>ec.udla.pruebas.commission.CommissionServiceInicialTest.[engine:junit-jupiter]/[class:ec.udla.pruebas.commission.CommissionServiceInicialTest]/[method:deberiaRechazarMontoNegativo()] (765 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.17.0
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+  "consumer": {
+    "name": "checkout-service"
+  },
+  "interactions": [
+    {
+      "description": "una solicitud de autorizacion sin fondos suficientes",
+      "key": "3ae90a3a",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "el cliente no tiene fondos suficientes"
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "amount": 9999.99,
+            "currency": "USD",
+            "orderId": "ORD-1002"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.amount": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "decimal"
+                }
+              ]
+            },
+            "$.orderId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/payments/authorize"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "code": "INSUFFICIENT_FUNDS",
+            "message": "Fondos insuficientes"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.message": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 402
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "una solicitud de autorizacion con fondos suficientes",
+      "key": "b3a40dad",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "el cliente tiene fondos suficientes"
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "amount": 150.75,
+            "currency": "USD",
+            "orderId": "ORD-1001"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.amount": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "decimal"
+                }
+              ]
+            },
+            "$.orderId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/payments/authorize"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "authorizationId": "AUTH-123456",
+            "status": "AUTHORIZED"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.authorizationId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "AUTH-[0-9]+"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.17"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "payments-provider"
+  }
+}
